@@ -425,7 +425,10 @@ module animate_fire1 (clk, resetn, fps_en, y0, game_over, appa_y, x, y, colour, 
 						  
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
                     state <= ERASE;
                 end
@@ -433,16 +436,23 @@ module animate_fire1 (clk, resetn, fps_en, y0, game_over, appa_y, x, y, colour, 
 
             DRAW: begin // draws draw_x
                 if (last_pixel) begin
-                    col <= 0; row <= 0;
+                    col <= 0; 
+					row <= 0;
                     old_x <= draw_x;  
-						  done_fire1 <= 1;
-                    if (game_over) state <= GAME_OVER;
-                    else                               state <= WAIT;
+					done_fire1 <= 1;
+                    if (game_over) 
+						state <= GAME_OVER;
+                    else 
+						state <= WAIT;
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
-                    state <= DRAW;
+                    
+					state <= DRAW;
 						  
                 end
             end
@@ -526,10 +536,10 @@ module animate_fire2 (clk, resetn, done_fire1, y0, game_over, appa_y, x, y, colo
         if (!resetn) begin
             state  <= WAIT;         
             draw_x <= 10'sd217;   
-			   reset_flag <= 1;	
-				col <= 0; 
-				row <= 0;
-				done_fire2 <= 0;
+			reset_flag <= 1;	
+			col <= 0; 
+			row <= 0;
+			done_fire2 <= 0;
         end
         else begin
 			   done_fire2 <= 0;
@@ -539,7 +549,7 @@ module animate_fire2 (clk, resetn, done_fire1, y0, game_over, appa_y, x, y, colo
             WAIT: begin
                 if (done_fire1) begin               
                     state  <= ERASE;
-						  if (reset_flag) begin                // first turn after reset
+						if (reset_flag) begin                // first turn after reset
                         draw_x   <= 217;               // back to start (off screen right)
                         reset_flag <= 0;
 						  end 
@@ -562,7 +572,10 @@ module animate_fire2 (clk, resetn, done_fire1, y0, game_over, appa_y, x, y, colo
 						  
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
                     state <= ERASE;
                 end
@@ -570,14 +583,20 @@ module animate_fire2 (clk, resetn, done_fire1, y0, game_over, appa_y, x, y, colo
 
             DRAW: begin // draws draw_x
                 if (last_pixel) begin
-                    col <= 0; row <= 0;
+                    col <= 0; 
+					row <= 0;
                     old_x <= draw_x;  
-						  done_fire2 <= 1;
-                    if (game_over) state <= GAME_OVER;
-                    else                               state <= WAIT;
+					done_fire2 <= 1;
+                    if (game_over) 
+						state <= GAME_OVER;
+                    else 
+						state <= WAIT;
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
                     state <= DRAW;
 						  
@@ -662,10 +681,10 @@ module animate_fire3 (clk, resetn, done_fire2, y0, game_over, appa_y, x, y, colo
         if (!resetn) begin
             state  <= WAIT;         
             draw_x <= 10'sd274;  
-			   reset_flag <= 1;	
-				col <= 0; 
-				row <= 0;
-				done_fire3 <= 0;
+			reset_flag <= 1;	
+			col <= 0; 
+			row <= 0;
+			done_fire3 <= 0;
         end
         else begin
 			   done_fire3 <= 0;
@@ -693,12 +712,16 @@ module animate_fire3 (clk, resetn, done_fire2, y0, game_over, appa_y, x, y, colo
 
             ERASE: begin // erases the old_x
                 if (last_pixel) begin
-                    col <= 0; row <= 0;
+                    col <= 0; 
+					row <= 0;
                     state <= DRAW;
 						  
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
                     state <= ERASE;
                 end
@@ -708,14 +731,17 @@ module animate_fire3 (clk, resetn, done_fire2, y0, game_over, appa_y, x, y, colo
                 if (last_pixel) begin
                     col <= 0; row <= 0;
                     old_x <= draw_x;  
-						  done_fire3 <= 1;
+					done_fire3 <= 1;
                     if (game_over) 
-							state <= GAME_OVER;
+						state <= GAME_OVER;
                     else                               
-							state <= WAIT;
+						state <= WAIT;
                 end
                 else begin
-                    if (col == 11) begin col <= 0; row <= row + 1; end
+                    if (col == 11) begin 
+						col <= 0; 
+						row <= row + 1; 
+					end
                     else col <= col + 1;
                     state <= DRAW;
 						  
@@ -858,18 +884,18 @@ module score_counter (Clk, resetn, passed, score, high_score);
 	input Clk, resetn, passed;
 	output reg [7:0] score;
 	output reg [7:0] high_score = 0;
-	reg passed_prev;
+	reg passed_;
 	
 	always @(posedge Clk)
 		begin
 			if (!resetn) begin 
 				score <= 0;
-				passed_prev <= 0;
+				passed_ <= 0;
 			end
         else begin
-            passed_prev <= passed;
+            passed_ <= passed;
 
-            if (passed && !passed_prev) begin
+            if (passed && !passed_) begin
                 score <= score + 1;
 					 
 					 if (score + 1 > high_score)
